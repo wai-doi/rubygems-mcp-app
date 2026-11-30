@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "rubygems": {
+      "type": "stdio",
+      "command": "bundle",
+      "args": [
+        "exec",
+        "ruby",
+        "server.rb"
+      ],
+      "env": {}
+    }
+  }
+}
