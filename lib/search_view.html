@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RubyGems search</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 8px; }
+    ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    li { padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 8px; }
+    .meta { font-size: 0.85em; opacity: 0.7; }
+    p { margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <ul id="gems"></ul>
+  <template id="gem">
+    <li><strong class="name"></strong> <span class="meta"></span><p class="info"></p></li>
+  </template>
+  <script type="module">
+    import { App } from "https://unpkg.com/@modelcontextprotocol/ext-apps@2.0.4/dist/src/app-with-deps.js";
+
+    const app = new App({ name: "RubyGems search", version: "0.1.0" });
+
+    app.ontoolresult = ({ structuredContent }) => {
+      const cards = structuredContent.gems.map((gem) => {
+        const card = document.querySelector("#gem").content.cloneNode(true);
+        card.querySelector(".name").textContent = gem.name;
+        card.querySelector(".meta").textContent = `${gem.version} · ${gem.downloads.toLocaleString("en")} downloads`;
+        card.querySelector(".info").textContent = gem.info;
+        return card;
+      });
+      document.querySelector("#gems").replaceChildren(...cards);
+    };
+
+    await app.connect();
+  </script>
+</body>
+</html>

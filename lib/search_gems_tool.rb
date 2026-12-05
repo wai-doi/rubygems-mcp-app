@@ -11,6 +11,7 @@ class SearchGemsTool < MCP::Tool
     required: ["query"],
   )
   annotations(read_only_hint: true, destructive_hint: false)
+  meta(ui: { resourceUri: SearchView.uri })
 
   class << self
     def call(query:)
